@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15624f">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <title>本週抽獎情報</title>
+  <link rel="stylesheet" href="mobile.css">
+</head>
+<body data-mode="mobile">
+  <div class="app">
+    <header class="hero">
+      <p class="eyebrow">Giveaway tracker</p>
+      <h1>本週抽獎情報</h1>
+      <p class="lead">手機單欄 app 版。和桌機版共用同一份抽獎資料與已參加狀態。</p>
+    </header>
+
+    <section class="statusbar">
+      <div class="chip"><strong id="total-count">0</strong><span>有效</span></div>
+      <div class="chip"><strong id="instagram-count">0</strong><span>IG</span></div>
+      <div class="chip"><strong id="threads-count">0</strong><span>Threads</span></div>
+      <div class="chip"><strong id="pending-count">0</strong><span>待確認</span></div>
+    </section>
+
+    <section class="toolbar">
+      <select id="sort-select" aria-label="切換排序">
+        <option value="value">獎品金額：高到低</option>
+        <option value="likes">按讚數：高到低</option>
+      </select>
+    </section>
+
+    <section class="section">
+      <h2>抽獎清單</h2>
+      <div id="mobile-feed" class="list"></div>
+    </section>
+
+    <section class="section">
+      <h2>金額待確認</h2>
+      <div id="pending-list" class="list"></div>
+    </section>
+  </div>
+
+  <nav class="bottom-bar">
+    <a class="primary" href="index.html">桌機版</a>
+    <a class="secondary" href="index.html" id="copy-link">同步資料</a>
+  </nav>
+
+  <template id="mobile-card-template">
+    <article class="card">
+      <div class="card-top">
+        <span class="badge"></span>
+        <span class="deadline"></span>
+      </div>
+      <div class="title"></div>
+      <p class="summary"></p>
+      <div class="meta">
+        <div><span>獎品</span><strong class="prize"></strong></div>
+        <div><span>金額</span><strong class="meta-value"></strong></div>
+        <div><span>按讚</span><strong class="meta-likes"></strong></div>
+      </div>
+      <div class="actions">
+        <a class="open" target="_blank" rel="noopener noreferrer">看原文</a>
+        <button class="join" type="button"></button>
+      </div>
+    </article>
+  </template>
+
+  <script src="site-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
